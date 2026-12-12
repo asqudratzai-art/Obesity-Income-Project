@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obesity, Income, and Chronic Disease</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="wrap">
+      <p class="kicker">Data Visualization - Final Project</p>
+      <h1>Obesity, Income, and Chronic Disease Across U.S. Counties</h1>
+      <p class="dek">In the lowest-income quarter of counties, the average diabetes death rate was 56.2 per 100,000 residents a year. In the highest-income quarter, it was 26.9.</p>
+    <p class="byline">Ahmad Qudratzai and William Awuah - College of William &amp; Mary</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <h2>The question</h2>
+    <p>Among counties with similar obesity rates, is diabetes more common where median household income is lower?</p>
+    <div class="findings">
+      <h3>Key findings</h3>
+      <ul>
+        <li>Across 2,954 counties, the correlation between adult obesity and diabetes prevalence was 0.68.</li>
+        <li>At 40% obesity, the fitted lines put diabetes prevalence at 13.1% in the lowest-income quarter and 10.3% in the highest.</li>
+        <li>The lowest-income quarter averaged 44% higher diabetes prevalence and 109% higher diabetes mortality than the highest-income quarter.</li>
+      </ul>
+    </div>
+    <h2>The data</h2>
+    <p>We matched three sources by five-digit county FIPS code. Each county or county equivalent counts once, regardless of population.</p>
+    <div class="table-scroll">
+      <table>
+        <tr>
+          <th>Source</th>
+          <th>Years</th>
+          <th>What it measures</th>
+          <th>Variables used</th>
+        </tr>
+        <tr>
+          <td>CDC PLACES, County Data, 2025 release</td>
+          <td>2023 survey (BRFSS)</td>
+          <td>Modeled adult prevalence</td>
+          <td>Obesity, diagnosed diabetes and coronary heart disease (CHD), age-adjusted (%)</td>
+        </tr>
+        <tr>
+          <td>CDC WONDER, Underlying Cause of Death</td>
+          <td>2019–2023, pooled</td>
+          <td>Underlying cause on death certificates</td>
+          <td>Diabetes deaths (ICD-10 E10–E14) and CHD deaths (I20–I25) per 100,000 per year</td>
+        </tr>
+        <tr>
+          <td>U.S. Census Bureau, American Community Survey 5-Year Estimates</td>
+          <td>2019–2023</td>
+          <td>Income and age of residents</td>
+          <td>Median household income in 2023 dollars (B19013) and share aged 65 or older (S0101)</td>
+        </tr>
+      </table>
+    </div>
+    <p>Of 3,143 counties in PLACES, 120 in Kentucky and 67 in Pennsylvania lacked the prevalence estimates we needed. That left 2,956 for the first two maps. The ACS also lacked income estimates for Esmeralda County, Nevada, and Kenedy County, Texas.</p>
+    <p>We ranked the remaining 2,954 counties by median household income. Each quarter contains 738 or 739 counties. Q1 has the lowest incomes and Q4 the highest.</p>
+    <h2>Where the burden falls</h2>
+    <p>Choose a state with the slider. Larger circles mark higher obesity prevalence. Hover over a county to see its estimates.</p>
+    <div class="figure">
+      <div class="fig-frame"><iframe src="figures/diabetes_map.html" title="Interactive bubble map of county obesity and diabetes prevalence" class="map-frame"></iframe></div>
+      <p class="caption"><span class="tag">Interactive</span><b>Figure 1.</b> Darker circles mark higher diabetes prevalence. CDC PLACES, 2025 release.
+    </p>
+    </div>
+    <div class="figure">
+      <div class="fig-frame"><iframe src="figures/chd_map.html" title="Interactive bubble map of county obesity and coronary heart disease prevalence" class="map-frame"></iframe></div>
+      <p class="caption"><span class="tag">Interactive</span><b>Figure 2.</b> The same counties, shaded by CHD prevalence. CDC PLACES, 2025 release.
+    </p>
+    </div>
+    <p>Figure 3 shows 736 counties in Alabama, Georgia, Louisiana, Mississippi, South Carolina, South Dakota and Texas. In Georgia, Forsyth County stands out. Its median household income was $138,000, the highest on this map, and its estimated obesity prevalence was 26.8%.</p>
+    <div class="figure">
+      <div class="fig-frame"><iframe src="figures/income_map.html" title="Interactive bubble map of county median household income and obesity prevalence" class="map-frame"></iframe></div>
+      <p class="caption"><span class="tag">Interactive</span><b>Figure 3.</b> Darker circles mark higher median household income in 2023 dollars. CDC PLACES and the 2019–2023 ACS.
+    </p>
+    </div>
+    <h2>How the slopes differ by income</h2>
+    <div class="figure">
+      <div class="fig-frame"><iframe src="figures/scatter.html"
+          title="Interactive scatterplot of obesity versus diabetes prevalence by income quartile"
+          class="scatter-frame"></iframe></div>
+      <p class="caption"><span class="tag">Interactive</span><b>Figure 4.</b> Each dot represents a county. Click a legend entry to hide or show a quarter and its least-squares line. CDC PLACES and ACS.
+    </p>
+    </div>
+    <p>The lines cross. At 33% obesity, Q2 has a slightly higher fitted diabetes prevalence than Q1. By 40%, Q1 is about 1.5 percentage points above Q2.</p>
+    <p>For each percentage point of obesity prevalence, the fitted diabetes prevalence rose 0.454 percentage points in Q1 and 0.135 in Q4.</p>
+    <p>We also fitted one regression across all four groups. At a given obesity level, counties with $10,000 more in median household income averaged 0.45 percentage points less diabetes prevalence.</p>
+    <h2>Prevalence and deaths</h2>
+    <p>WONDER suppresses small counts and the exports omit zero-death rows. We required at least 20 deaths over five years for each rate. Connecticut’s nine planning regions also lack matching rates under the older county boundaries.</p>
+    <div class="figure">
+      <div class="fig-frame"><img src="figures/prevalence_vs_mortality.png"
+          alt="Four bar charts comparing diabetes and coronary heart disease prevalence and death rates across income quartiles">
+      </div>
+      <p class="caption"><span class="tag gray">Static</span><b>Figure 5.</b> The top row shows age-adjusted adult prevalence. The bottom row shows crude annual deaths per 100,000 residents in 2019–2023. Each ratio divides the Q1 county average by the Q4 average. CDC PLACES, WONDER and ACS.
+    </p>
+    </div>
+    <p>For diabetes, 2,274 counties had usable death rates. For CHD, 2,786 did. The Q1 average for CHD was 34% higher than Q4 for prevalence and 69% higher for mortality.</p>
+    <p>Residents aged 65 or older made up an average of 20.9% in Q1 counties and 18.0% in Q4. The death rates in Figure 5 make no adjustment for age.</p>
+    <p>We fitted a separate regression for each cause of death. Holding the share aged 65 or older constant, a $10,000 lower median income corresponded to 5.6 more diabetes deaths and 12.1 more CHD deaths per 100,000 residents a year. Counties with the same share aged 65 or older can still differ in age distribution.</p>
+    <h2>What the comparison leaves out</h2>
+    <p>The <a href="https://www.cdc.gov/places/methodology/index.html">PLACES model</a> uses the share of adults below 150% of the federal poverty level. That may account for some of the link between income and estimated prevalence.</p>
+    <p>The 680 counties without usable diabetes death rates had a median population of about 5,300. The comparison excludes 160 of 739 counties in Q1 and 147 of 739 in Q4. We can’t tell how much those omissions changed the comparison.</p>
+    <p>Lower-income counties had higher average mortality for both diseases. We counted deaths per resident, so we can’t say whether someone with a diagnosis was more likely to die in a lower-income county.</p>
+    <h2>References</h2>
+    <ol class="references">
+      <li>Centers for Disease Control and Prevention. (2025). <i>PLACES: County Data (GIS
+          friendly format), 2025 release</i> [Data set]. <a
+          href="https://data.cdc.gov/d/i46a-9kgh">https://data.cdc.gov/d/i46a-9kgh</a></li>
+      <li>Centers for Disease Control and Prevention, National Center for Health Statistics. (2026). <i>Underlying cause
+          of death, 2018–2024, single race</i> [Data set]. CDC WONDER Online Database. Retrieved November 16, 2026, from
+        <a href="https://wonder.cdc.gov/ucd-icd10-expanded.html">https://wonder.cdc.gov/ucd-icd10-expanded.html</a>
+      </li>
+      <li>U.S. Census Bureau. (2024). <i>Median household income in the past 12 months (Table B19013), American
+          Community Survey 5-year estimates, 2019–2023</i> [Data set]. <a
+          href="https://data.census.gov/table/ACSDT5Y2023.B19013">https://data.census.gov/table/ACSDT5Y2023.B19013</a>
+      </li>
+      <li>U.S. Census Bureau. (2024). <i>Age and sex (Table S0101), American Community Survey 5-year estimates,
+          2019–2023</i> [Data set]. <a
+          href="https://data.census.gov/table/ACSST5Y2023.S0101">https://data.census.gov/table/ACSST5Y2023.S0101</a>
+      </li>
+      <li>CDC WONDER. <a href="https://wonder.cdc.gov/wonder/help/ucd-expanded.html">Mortality data, suppression and reliability rules</a>.</li>
+      <li>Plotly. <a href="https://plotly.com/python/linear-fits/">Linear fits in Python</a>.</li>
+    <li>Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. <i>Computing in Science &amp; Engineering,
+          9</i>(3), 90–95.</li>
+    </ol>
+    <h2>Files</h2>
+    <p><a href="obesity_income_analysis.ipynb">County analysis</a> · <a href="plotly_scatter_walkthrough.ipynb">Scatterplot</a> · <a href="maps.py">Map code</a> · <a href="data/merged_county_data.csv">County data (CSV)</a></p>
+    </div>
+
+  <div class="footer">DATA 303 Data Visualization, Fall 2026, William &amp; Mary. Instructor: Md Mahfuz Ibn Alam.</div>
+</body>
+
+</html>
